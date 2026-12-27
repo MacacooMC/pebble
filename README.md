@@ -1,0 +1,101 @@
+<div align="center">
+
+<img src="fotos/pebble.svg" width="128" alt="El icono de Pebble: la cara de un cachorro de bulldog francés">
+
+# Pebble
+
+**Un navegador pequeño y pulido para Windows, hecho en Rust.**
+
+[**Descargar Pebble**](https://github.com/MacacooMC/pebble/releases/latest/download/pebble-setup.exe) · [Todas las versiones](https://github.com/MacacooMC/pebble/releases)
+
+Windows 10 y 11 de 64 bits
+
+<img src="fotos/portada.webp" width="860" alt="Pebble con una foto de una aurora boreal. La barra y los tableros son de cristal y dejan pasar los colores de la página">
+
+</div>
+
+## Qué es
+
+Pebble es un navegador con aspecto de cristal: la barra, los menús y los paneles dejan pasar los colores de la página que tienen debajo.
+
+El programa pesa unos 3 MB. Las páginas las dibuja WebView2, el motor de Edge. Windows 11 ya lo trae y Windows 10 casi siempre también, así que no hace falta descargar otro navegador entero. Si te falta, el instalador te avisa.
+
+Se llama así por los *pibbles*, los cachorros de bulldog francés del meme.
+
+## Qué hace
+
+### Descargas en 32 piezas
+
+Parte cada archivo y baja hasta 32 trozos a la vez, si el servidor lo permite. Se pueden pausar, y siguen donde estaban aunque se corte internet o cierres el navegador. También detecta los vídeos de la página que se pueden descargar.
+
+<img src="fotos/descargas.webp" width="520" alt="Panel de descargas con un archivo que baja por 32 conexiones a la vez">
+
+### Pestañas, grupos y tableros
+
+Los grupos juntan pestañas con un nombre y un color. Los tableros separan espacios enteros, como Estudio, Música o Juegos, cada uno con su icono. Todo se ordena arrastrando y sigue ahí cuando vuelves a abrir Pebble.
+
+<img src="fotos/lateral.webp" width="760" alt="Barra lateral con los tableros General, Estudio, Música y Juegos, y sus pestañas">
+
+### Todo a mano con Ctrl+K
+
+Busca a la vez en las pestañas abiertas, el historial, los marcadores y las acciones del navegador.
+
+<img src="fotos/paleta.webp" width="760" alt="Buscador de Ctrl+K con pestañas abiertas e historial">
+
+### Menos memoria
+
+Las pestañas que llevas un rato sin mirar se duermen y sueltan su memoria. Tú eliges cuándo: tras 1, 5, 15 o 60 minutos, o nunca. También puedes ver cuánto gasta cada una.
+
+### Sin anuncios ni rastreadores
+
+El bloqueo viene incluido, usa la lista [EasyList](https://easylist.to) y se actualiza solo. Si una web lo necesita, puedes permitirla.
+
+### A tu gusto
+
+Tema claro, oscuro o el del sistema. Puedes cambiar la opacidad y el desenfoque del cristal, y cuánto rebota todo al moverse.
+
+| Claro | Ajustes |
+| --- | --- |
+| <img src="fotos/claro.webp" alt="Pebble en tema claro con el artículo de Wikipedia sobre el bulldog francés"> | <img src="fotos/ajustes.webp" alt="Ajustes de apariencia y cristal"> |
+
+### Trae tus cosas
+
+Importa marcadores, historial y pestañas abiertas de Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Arc y Firefox. Los marcadores también se pueden traer desde un archivo HTML, y las contraseñas desde un CSV.
+
+## Instalarlo
+
+1. Descarga [`pebble-setup.exe`](https://github.com/MacacooMC/pebble/releases/latest/download/pebble-setup.exe), que pesa unos 2 MB.
+2. Ábrelo y elige el disco. El instalador baja la última versión.
+3. Disfruta de la lluvia de pibbles.
+
+<img src="fotos/instalador.webp" width="760" alt="El instalador de Pebble, con cachorros de bulldog francés cayendo por el fondo">
+
+> [!NOTE]
+> Pebble no tiene firma digital, así que Windows puede avisar al abrir el instalador.
+
+Para actualizarlo, abre otra vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
+
+## Atajos
+
+| Teclas | Qué hacen |
+| --- | --- |
+| `Ctrl` + `K` | Buscar en todo |
+| `Ctrl` + `T` | Pestaña nueva |
+| `Ctrl` + `W` | Cerrar la pestaña |
+| `Ctrl` + `Tab` | Pestaña siguiente (con `Mayús`, la anterior) |
+| `Ctrl` + `L` | Ir a la dirección |
+| `Ctrl` + `D` | Guardar en marcadores |
+| `Ctrl` + `Mayús` + `L` | Barra lateral |
+| `Ctrl` + `J` | Descargas |
+| `Ctrl` + `,` | Ajustes |
+| `Alt` + flechas | Mover la pestaña |
+
+## Tus datos
+
+El historial, los marcadores y las pestañas se guardan en tu equipo, en la carpeta `datos` que está junto al programa. Las contraseñas que importas se cifran con tu cuenta de Windows.
+
+## Créditos
+
+- El bloqueo usa [EasyList](https://easylist.to), con licencia GPLv3 o CC BY-SA 3.0.
+- Las capturas muestran artículos de [Wikipedia](https://es.wikipedia.org), con licencia CC BY-SA 4.0. La foto de la aurora es de Joshua Strang, de la Fuerza Aérea de Estados Unidos, y es de dominio público.
+- Las fotos de los pibbles son de sus autores.
