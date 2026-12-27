@@ -58,7 +58,7 @@ Busca a la vez en las pestañas abiertas, el historial, los marcadores y las acc
 
 ### Menos memoria
 
-Las pestañas que llevas un rato sin mirar se duermen y sueltan su memoria. Tú eliges cuándo: tras 1, 5, 15 o 60 minutos, o nunca. También puedes ver cuánto gasta cada una.
+Las pestañas que no miras se duermen a los 15 segundos. Si llevas un rato sin abrirlas, se cierran por dentro y sueltan toda su memoria. Tú eliges cuándo: tras 1, 5, 15 o 60 minutos, o nunca. También puedes ver cuánto gasta cada una.
 
 ### Sin anuncios ni rastreadores
 
@@ -103,7 +103,7 @@ Desde Ajustes, General, puedes hacer que los enlaces de Discord y de las demás 
 >
 > En la versión 1.2.0, 1 de 67 antivirus marcó el instalador en [VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b): CrowdStrike Falcon, con un 60 % de confianza y sin señalar ningún virus concreto. Lo más probable es que fuera una falsa alarma, habitual en programas nuevos y sin firma.
 >
-> Para comprobar que tu descarga de la 1.4.0 es la original, su SHA-256 debe ser `e787aa056ba9fa906a621c34dcfce5e7e2e517cdb895e507467daffc7551d699`.
+> Para comprobar que tu descarga de la 1.4.1 es la original, su SHA-256 debe ser `08b647ffab4049512fe9d52bdb5c94e2c6b8c03a1bc65a20e30ed22648e4b534`.
 
 Para actualizarlo, abre otra vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
 
