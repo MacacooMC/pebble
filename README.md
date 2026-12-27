@@ -10,7 +10,7 @@
 
 Windows 10 y 11 de 64 bits
 
-<img src="fotos/portada.webp" width="860" alt="Pebble con una foto de una aurora boreal. La barra y los tableros son de cristal y dejan pasar los colores de la página">
+<img src="fotos/portada.webp" width="860" alt="Pebble con una foto de una aurora boreal. La barra y los espacios son de cristal y dejan pasar los colores de la página">
 
 </div>
 
@@ -30,11 +30,11 @@ Parte cada archivo y baja hasta 32 trozos a la vez. Empieza con pocos, suma mien
 
 <img src="fotos/descargas.webp" width="360" alt="Panel de descargas con un archivo que baja por 32 conexiones a la vez">
 
-### Pestañas, grupos y tableros
+### Pestañas, grupos y espacios
 
-Los grupos juntan pestañas con un nombre y un color. Los tableros separan espacios enteros, como Estudio, Música o Juegos, cada uno con su icono. Todo se ordena arrastrando y sigue ahí cuando vuelves a abrir Pebble.
+Los grupos juntan pestañas con un nombre y un color. Los espacios separan temas enteros, como Estudio, Música o Juegos, cada uno con su icono. Todo se ordena arrastrando y sigue ahí cuando vuelves a abrir Pebble.
 
-<img src="fotos/lateral.webp" width="760" alt="Barra lateral con los tableros General, Estudio, Música y Juegos, y sus pestañas">
+<img src="fotos/lateral.webp" width="760" alt="Barra lateral con los espacios General, Estudio, Música y Juegos, y sus pestañas">
 
 ### Todo a mano con Ctrl+K
 
@@ -60,9 +60,17 @@ Tema claro, oscuro o el del sistema. Puedes cambiar la opacidad y el desenfoque 
 
 ### Trae tus cosas
 
-Un botón, «Traer todo», y llegan los marcadores, el historial, las pestañas y los grupos de Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Arc o Firefox. Las carpetas de marcadores llegan como grupos en la barra lateral, con su mismo nombre.
+Un botón, «Traer todo», y llegan los marcadores, el historial, las pestañas y los grupos de Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Arc o Firefox. Los *pinboards* de Opera y las carpetas de marcadores llegan a Tableros, un sitio propio que no se mezcla con tus grupos de pestañas.
 
-Para las contraseñas, Pebble abre el otro navegador, tú tocas «Exportar contraseñas» y guardas el archivo. Pebble lo encuentra solo, lo guarda cifrado y te deja borrarlo ahí mismo. Las sesiones abiertas solo se pueden traer de Firefox. Los demás las cifran para que no salgan de ellos, así que tendrás que volver a entrar en cada web.
+Para las contraseñas, Pebble abre el otro navegador, tú tocas «Exportar contraseñas» y guardas el archivo. Pebble lo encuentra solo, lo guarda cifrado y te deja borrarlo ahí mismo.
+
+### Tus cuentas
+
+En Ajustes, Cuentas, un botón abre la página oficial de Google dentro de Pebble. Entras una vez y la sesión sigue ahí al volver a abrirlo. Puedes añadir más de una cuenta.
+
+Pebble no copia cookies ni sesiones de ningún otro navegador, así que en las demás webs también tendrás que entrar una vez.
+
+<img src="fotos/cuentas.webp" width="760" alt="Ajustes de Pebble, sección Cuentas, con los botones para iniciar sesión en Google y añadir otra cuenta">
 
 ### Tu navegador principal
 
@@ -81,7 +89,7 @@ Desde Ajustes, General, puedes hacer que los enlaces de Discord y de las demás 
 >
 > En la versión 1.2.0, 1 de 67 antivirus marcó el instalador en [VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b): CrowdStrike Falcon, con un 60 % de confianza y sin señalar ningún virus concreto. Lo más probable es que fuera una falsa alarma, habitual en programas nuevos y sin firma.
 >
-> Para comprobar que tu descarga de la 1.3.0 es la original, su SHA-256 debe ser `8ff7711fcf2ad6ba2b64489256eadf7cab98b7d14ccef612739539f115bff6a1`.
+> Para comprobar que tu descarga de la 1.4.0 es la original, su SHA-256 debe ser `e787aa056ba9fa906a621c34dcfce5e7e2e517cdb895e507467daffc7551d699`.
 
 Para actualizarlo, abre otra vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
 
