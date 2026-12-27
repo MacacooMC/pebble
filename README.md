@@ -14,6 +14,20 @@ Windows 10 y 11 de 64 bits
 
 </div>
 
+## Tráiler
+
+<div align="center">
+
+<a href="https://macacoomc.github.io/pebble/video/pebble-trailer-es.mp4"><img src="fotos/trailer-es.webp" width="860" alt="Ver el tráiler de Pebble, de 45 segundos"></a>
+
+[**Ver en español**](https://macacoomc.github.io/pebble/video/pebble-trailer-es.mp4) · [**Watch in English**](https://macacoomc.github.io/pebble/video/pebble-trailer-en.mp4)
+
+Voz: ElevenLabs
+
+</div>
+
+La RAM está medida en un mismo PC con Windows 10: las mismas 10 páginas en cada navegador, casi dos minutos sin tocarlas, media de tres vueltas.
+
 ## Qué es
 
 Pebble es un navegador con aspecto de cristal: la barra, los menús y los paneles dejan pasar los colores de la página que tienen debajo.

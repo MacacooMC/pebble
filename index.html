@@ -70,6 +70,13 @@ main>section{margin-top:clamp(96px,13vw,168px)}
 #ventana{margin-top:clamp(40px,6vw,80px)}
 .lema{margin-top:clamp(56px,7vw,96px);max-width:900px;font-size:clamp(23px,2.900vw,36px);line-height:1.3;letter-spacing:-.02em;text-align:center;text-wrap:balance}
 
+#trailer video{width:100%;height:auto;aspect-ratio:16/9;background:#05060a}
+#idioma{display:flex;gap:4px;margin:18px 0 10px}
+#idioma button{padding:8px 16px;border-radius:18px;font-weight:600}
+#idioma button:hover{background:var(--campo)}
+#idioma [aria-pressed=true]{background:var(--ac);color:var(--enac)}
+#trailer figcaption{font-size:15px;max-width:76ch}
+
 #descargas{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,88px);align-items:center}
 #descargas p,.par p{margin-top:16px}
 #bajada{padding:26px 28px;border-radius:26px;background:rgb(var(--tin)/.8)}
@@ -161,6 +168,15 @@ footer p+p{white-space:nowrap}
     </picture>
   </figure>
   <p class="lema">El programa pesa 3 MB porque no lleva otro navegador dentro. Las páginas las dibuja WebView2, el motor de Edge que Windows 11 ya trae, y Windows 10 casi siempre.</p>
+
+  <section id="trailer">
+    <h2>El tráiler</h2>
+    <figure style="margin-top:28px">
+      <video class="foto" id="video" controls playsinline preload="none" width="1920" height="1080" poster="fotos/trailer-es.webp" src="video/pebble-trailer-es.mp4" aria-label="Tráiler de Pebble, 45 segundos, con subtítulos en la imagen"></video>
+      <div id="idioma" role="group" aria-label="Idioma del tráiler"><button type="button" value="es" lang="es" aria-pressed="true">Español</button><button type="button" value="en" lang="en" aria-pressed="false">English</button></div>
+      <figcaption class="mu">Voz: ElevenLabs. La RAM está medida en un mismo PC con Windows 10: las mismas 10 páginas en cada navegador, casi dos minutos sin tocarlas, media de tres vueltas.</figcaption>
+    </figure>
+  </section>
 
   <section id="descargas">
     <div>
@@ -294,6 +310,9 @@ function lluvia(...lienzos){ // un lienzo por plano; se pueden repetir
 lluvia($('detras'),$('detras'),$('delante'));lluvia($('fondo'),$('fondo'),$('fondo'));
 const boton=()=>{const t=parada?'Poner en marcha la lluvia':'Pausar la lluvia';$('pausa').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${parada?'M8 5v14l11-7z':'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z'}"/></svg>`;$('pausa').title=t;$('pausa').setAttribute('aria-label',t)};
 const para=v=>{parada=v;boton();lluvias.forEach(l=>l())};$('pausa').onclick=()=>para(!parada);quieto.onchange=()=>para(quieto.matches);boton();
+
+// ---- El tráiler, en dos idiomas. Si estaba sonando, sigue en el otro.
+$('idioma').onclick=e=>{const l=e.target.value,v=$('video');if(!l||e.target.ariaPressed==='true')return;const s=!v.paused,t=v.currentTime;[...$('idioma').children].forEach(b=>b.ariaPressed=b===e.target);v.poster=`fotos/trailer-${l}.webp`;v.src=`video/pebble-trailer-${l}.mp4`;if(s){v.currentTime=t;v.play()}};
 
 // ---- La descarga de ejemplo: cada pieza va a su ritmo.
 const PZ=Array.from({length:32},()=>document.createElement('i')),MB=96;let pz,baja=false,delta=0,ritmo=0,ver=0;$('piezas').append(...PZ);
