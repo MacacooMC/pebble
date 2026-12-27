@@ -26,7 +26,7 @@ Se llama así por los *pibbles*, los cachorros de bulldog francés del meme.
 
 ### Descargas en 32 piezas
 
-Parte cada archivo y baja hasta 32 trozos a la vez, si el servidor lo permite. Se pueden pausar, y siguen donde estaban aunque se corte internet o cierres el navegador. También detecta los vídeos de la página que se pueden descargar.
+Parte cada archivo y baja hasta 32 trozos a la vez. Empieza con pocos, suma mientras vaya más rápido y afloja si el servidor se queja. Las descargas se pueden pausar, y siguen donde estaban aunque se corte internet o cierres el navegador. También detecta los vídeos de la página que se pueden descargar.
 
 <img src="fotos/descargas.webp" width="360" alt="Panel de descargas con un archivo que baja por 32 conexiones a la vez">
 
@@ -60,7 +60,13 @@ Tema claro, oscuro o el del sistema. Puedes cambiar la opacidad y el desenfoque 
 
 ### Trae tus cosas
 
-Importa marcadores, historial y pestañas abiertas de Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Arc y Firefox. Los marcadores también se pueden traer desde un archivo HTML, y las contraseñas desde un CSV.
+Importa marcadores, historial y pestañas abiertas de Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Arc y Firefox. Si tenías varias ventanas, cada una llega como un grupo.
+
+Las contraseñas se traen en tres pasos: Pebble te abre el otro navegador con la dirección ya copiada, tú exportas el archivo y lo eliges. Después puedes borrarlo desde ahí mismo. Las sesiones abiertas solo se pueden traer de Firefox. Los demás las cifran para que no salgan de ellos, así que tendrás que volver a entrar en cada web.
+
+### Tu navegador principal
+
+Desde Ajustes, General, puedes hacer que los enlaces de Discord y de las demás apps se abran en Pebble. Windows te pide que lo confirmes en su Configuración.
 
 ## Instalarlo
 
