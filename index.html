@@ -21,8 +21,7 @@
 :root{color-scheme:light;--cielo:#e3f1fd;--tin:250 250 252;--tx:#141416;--tit:#0b2350;--mu:#3c3c42;--ac:#0055b3;--enac:#fff;--ln:rgb(0 0 0/.12);--campo:rgb(0 0 0/.09);--bri:.95;--bola:.8;--sue:.6;--op:0;--bl:9px;--a:calc(var(--sue) + (1 - var(--sue))*var(--op))}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--cielo:#0b1428;--tin:30 30 34;--tx:#f7f7f9;--tit:#f7f9ff;--mu:#d3d6e0;--ac:#8cc6ff;--enac:#00203f;--ln:rgb(255 255 255/.16);--campo:rgb(255 255 255/.14);--bri:.45;--bola:.5;--sue:.62}}
 *{box-sizing:border-box;margin:0}
-html{background:var(--cielo);scroll-padding-top:96px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{background:var(--cielo);scroll-padding-top:96px;scroll-behavior:smooth}
 body{font:17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--tx);overflow-x:clip}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--tit);text-wrap:balance}
 h2{font-size:clamp(30px,4.2vw,50px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
@@ -43,12 +42,10 @@ kbd{font:600 13px/1 "Segoe UI",system-ui,sans-serif;display:inline-block;padding
 .prin:active{scale:.95}
 .prin:focus-visible{border-radius:26px}
 
-#barra{position:fixed;z-index:9;top:16px;left:50%;translate:-50% 0;width:max-content;display:flex;align-items:center;gap:4px;height:48px;padding:0 6px 0 14px;border-radius:24px;font-size:15px;white-space:nowrap}
+#barra{position:fixed;z-index:9;top:16px;left:50%;translate:-50% 0;width:max-content;display:flex;align-items:center;gap:4px;height:48px;padding:0 8px 0 14px;border-radius:24px;font-size:15px;white-space:nowrap}
 #barra a{color:var(--tx);text-decoration:none;padding:8px 14px;border-radius:17px}
-#barra a:hover,#pausa:hover{background:var(--campo)}
+#barra a:hover{background:var(--campo)}
 #barra a:first-child{display:flex;align-items:center;gap:8px;font-weight:600;padding-left:4px}
-#pausa{width:36px;height:36px;border-radius:18px;display:grid;place-items:center}
-#pausa svg{width:17px;height:17px;fill:currentColor}
 
 .cielo{position:relative;overflow:clip;isolation:isolate}
 .cielo::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--bola);background:radial-gradient(46vmax 40vmax at -4% -6%,#37c6f2,transparent 72%),radial-gradient(44vmax 42vmax at 106% 8%,#8b95ff,transparent 72%),radial-gradient(50vmax 34vmax at 46% 112%,#62e2c8,transparent 72%);mask:linear-gradient(#000 62%,transparent)}
@@ -144,7 +141,6 @@ footer p+p{white-space:nowrap}
   <a href="#descargas">Qué hace</a>
   <a href="#instalar">Instalar</a>
   <a href="https://github.com/MacacooMC/pebble">GitHub</a>
-  <button id="pausa" type="button"></button>
 </nav>
 
 <header id="inicio" class="cielo">
@@ -278,8 +274,8 @@ footer p+p{white-space:nowrap}
 
 <svg id="lentes" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <script>
-const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)'),al=(a,b)=>a+Math.random()*(b-a),num=(n,d=0)=>n.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
-let parada=quieto.matches;const lluvias=[];
+const $=i=>document.getElementById(i),al=(a,b)=>a+Math.random()*(b-a),num=(n,d=0)=>n.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+const lluvias=[];
 // Avisa cuando algo entra o sale de la pantalla: fuera de la vista no se mueve nada.
 const mira=(e,f)=>new IntersectionObserver(l=>f(l.at(-1).isIntersecting)).observe(e);
 
@@ -296,11 +292,11 @@ function lluvia(...lienzos){ // un lienzo por plano; se pueden repetir
     const g=c.getContext('2d');g.imageSmoothingQuality='high';g.filter=`${P.b?`blur(${P.b*D}px) `:''}drop-shadow(0 ${(3+3*p)*D}px ${(4+3*p)*D}px rgb(0 25 70/.3))`;g.drawImage(im,m,m,im.naturalWidth*e,im.naturalHeight*e);sellos.set(k,c);return c}
   const nace=(g,ya)=>{const P=PLANOS[g.p];return Object.assign(g,{i:saca(),e:al(P.t[0],P.t[1])/P.t[1],x:ya?(g.u+al(-.03,.03))*W:al(-.02,1.02)*W,y:ya?al(-.05,1)*H:-al(130,360),v:al(...P.v),w:al(-24,24),r:al(-38,38),a:al(6,22),f:al(0,7),s:al(.35,.9),z:Math.random()<.5?-1:1})};
   function pinta(t){
-    pedido=0;const h=antes&&!parada?Math.min(.05,(t-antes)/1000):0;antes=t;unicos.forEach(c=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height)});
+    pedido=0;const h=antes?Math.min(.05,(t-antes)/1000):0;antes=t;unicos.forEach(c=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height)});
     for(const g of gotas){
       g.y+=g.v*h;g.r+=g.w*h;g.f+=g.s*h;if(g.y>H+150)nace(g);const c=sello(g.i,g.p);if(!c)continue;
       const a=g.r*Math.PI/180,co=Math.cos(a)*g.e,se=Math.sin(a)*g.e,q=cx[g.p];q.globalAlpha=PLANOS[g.p].o;q.setTransform(co*g.z,se*g.z,-se,co,(g.x+Math.sin(g.f)*g.a)*D,g.y*D);q.drawImage(c,-c.width/2,-c.height/2)}
-    if(vista&&!parada)pide();else antes=0}
+    if(vista)pide();else antes=0}
   const pide=()=>{pedido||=requestAnimationFrame(pinta)};
   new ResizeObserver(()=>{const c=unicos[0],w=c.clientWidth,h=c.clientHeight;
     if(w!==W||devicePixelRatio!==D){W=w;H=h;D=Math.min(2,devicePixelRatio);E=Math.min(1,.5+W/2200);sellos.clear();const k=Math.max(1,W*H/1e6/E**1.5);gotas=PLANOS.flatMap((P,p)=>{const n=Math.round(P.n*k);return Array.from({length:n},(_,j)=>nace({p,u:(j+.5)/n},true))})}
@@ -308,8 +304,6 @@ function lluvia(...lienzos){ // un lienzo por plano; se pueden repetir
   mira(unicos[0],v=>{vista=v;if(v)pide()});lluvias.push(pide);
 }
 lluvia($('detras'),$('detras'),$('delante'));lluvia($('fondo'),$('fondo'),$('fondo'));
-const boton=()=>{const t=parada?'Poner en marcha la lluvia':'Pausar la lluvia';$('pausa').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${parada?'M8 5v14l11-7z':'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z'}"/></svg>`;$('pausa').title=t;$('pausa').setAttribute('aria-label',t)};
-const para=v=>{parada=v;boton();lluvias.forEach(l=>l())};$('pausa').onclick=()=>para(!parada);quieto.onchange=()=>para(quieto.matches);boton();
 
 // ---- El tráiler, en dos idiomas. Si estaba sonando, sigue en el otro.
 $('idioma').onclick=e=>{const l=e.target.value,v=$('video');if(!l||e.target.ariaPressed==='true')return;const s=!v.paused,t=v.currentTime;[...$('idioma').children].forEach(b=>b.ariaPressed=b===e.target);v.poster=`fotos/trailer-${l}.webp`;v.src=`video/pebble-trailer-${l}.mp4`;if(s){v.currentTime=t;v.play()}};
@@ -325,7 +319,7 @@ function avanza(t){
   if(pz.every(p=>p.v>=1))baja=false;if(t-ver>180||!baja){ver=t;texto()}requestAnimationFrame(avanza)}
 const arranca=()=>{if(pz.every(p=>p.v>=1))otra();baja=true;ritmo=ritmo||9.500;requestAnimationFrame(avanza);texto()};
 $('sigue').onclick=()=>{if(baja){baja=false;texto()}else arranca()};otra();texto();
-let solo=!quieto.matches;mira($('piezas'),v=>{if(v&&solo){solo=false;arranca()}});
+let solo=true;mira($('piezas'),v=>{if(v&&solo){solo=false;arranca()}});
 
 // ---- Los mandos cambian las mismas dos variables que usa todo el cristal.
 const raiz=document.documentElement.style;
