@@ -6,7 +6,7 @@
 
 **Un navegador pequeño y pulido para Windows, hecho en Rust.**
 
-[**Descargar Pebble**](https://github.com/MacacooMC/pebble/releases/latest/download/pebble-setup.exe) · [Todas las versiones](https://github.com/MacacooMC/pebble/releases)
+[**Descargar Pebble**](https://github.com/MacacooMC/pebble/releases/latest/download/pebble-setup.exe) · [Web](https://macacoomc.github.io/pebble/) · [Todas las versiones](https://github.com/MacacooMC/pebble/releases)
 
 Windows 10 y 11 de 64 bits
 

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pebble, un navegador pequeño y pulido para Windows</title>
+<meta name="description" content="Pebble es un navegador de cristal para Windows, hecho en Rust. Pesa 3 MB, descarga en 32 piezas y ordena tus pestañas en tableros.">
+<link rel="canonical" href="https://macacoomc.github.io/pebble/">
+<link rel="icon" href="fotos/pebble.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://macacoomc.github.io/pebble/">
+<meta property="og:title" content="Pebble">
+<meta property="og:description" content="Un navegador pequeño y pulido para Windows.">
+<meta property="og:image" content="https://macacoomc.github.io/pebble/fotos/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3f1fd" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b1428" media="(prefers-color-scheme:dark)">
+<style>
+:root{color-scheme:light;--cielo:#e3f1fd;--tin:250 250 252;--tx:#141416;--tit:#0b2350;--mu:#3c3c42;--ac:#0055b3;--enac:#fff;--ln:rgb(0 0 0/.12);--campo:rgb(0 0 0/.09);--bri:.95;--bola:.8;--sue:.6;--op:0;--bl:9px;--a:calc(var(--sue) + (1 - var(--sue))*var(--op))}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--cielo:#0b1428;--tin:30 30 34;--tx:#f7f7f9;--tit:#f7f9ff;--mu:#d3d6e0;--ac:#8cc6ff;--enac:#00203f;--ln:rgb(255 255 255/.16);--campo:rgb(255 255 255/.14);--bri:.45;--bola:.5;--sue:.62}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--cielo);scroll-padding-top:96px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font:17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--tx);overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--tit);text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,50px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
+h3{font-size:18px;font-weight:600}
+p{text-wrap:pretty}
+a{color:var(--ac);text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+kbd{font:600 13px/1 "Segoe UI",system-ui,sans-serif;display:inline-block;padding:5px 8px;border-radius:7px;background:var(--campo);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}
+.mu{color:var(--mu)}
+
+/* El mismo cristal que Pebble: la luz entra por arriba a la izquierda y el borde dobla lo de detrás. */
+.gl{position:relative;border-radius:30px;background:rgb(var(--tin)/var(--a));-webkit-backdrop-filter:blur(var(--bl)) saturate(1.7);backdrop-filter:blur(var(--bl)) saturate(1.7);box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 6px 22px rgb(0 20 60/.14),inset 1.5px 1.5px 1px -.5px rgb(255 255 255/calc(var(--bri)*.7)),inset -1px -1px 1px -.5px rgb(255 255 255/calc(var(--bri)*.25))}
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:radial-gradient(150px 70px at 0 0,rgb(255 255 255/var(--bri)),transparent),linear-gradient(160deg,rgb(255 255 255/calc(var(--bri)*.75)),rgb(255 255 255/.1) 38%,rgb(255 255 255/.04) 64%,rgb(255 255 255/calc(var(--bri)*.5)));mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.prin{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:26px;font-weight:600;text-decoration:none;white-space:nowrap;background:var(--ac);color:var(--enac);box-shadow:0 8px 22px color-mix(in srgb,var(--ac) 38%,transparent),inset 1px 1px 1px rgb(255 255 255/.45);transition:scale .25s cubic-bezier(.3,1.8,.5,1),filter .2s}
+.prin:hover{filter:brightness(1.08)}
+.prin:active{scale:.95}
+.prin:focus-visible{border-radius:26px}
+
+#barra{position:fixed;z-index:9;top:16px;left:50%;translate:-50% 0;width:max-content;display:flex;align-items:center;gap:4px;height:48px;padding:0 6px 0 14px;border-radius:24px;font-size:15px;white-space:nowrap}
+#barra a{color:var(--tx);text-decoration:none;padding:8px 14px;border-radius:17px}
+#barra a:hover,#pausa:hover{background:var(--campo)}
+#barra a:first-child{display:flex;align-items:center;gap:8px;font-weight:600;padding-left:4px}
+#pausa{width:36px;height:36px;border-radius:18px;display:grid;place-items:center}
+#pausa svg{width:17px;height:17px;fill:currentColor}
+
+.cielo{position:relative;overflow:clip;isolation:isolate}
+.cielo::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--bola);background:radial-gradient(46vmax 40vmax at -4% -6%,#37c6f2,transparent 72%),radial-gradient(44vmax 42vmax at 106% 8%,#8b95ff,transparent 72%),radial-gradient(50vmax 34vmax at 46% 112%,#62e2c8,transparent 72%);mask:linear-gradient(#000 62%,transparent)}
+.cielo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+#inicio{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:clamp(20px,4vh,44px);padding:96px 24px clamp(24px,6vh,64px)}
+#inicio h1{position:relative;font-size:clamp(92px,25.500vw,min(430px,56svh));line-height:.92;letter-spacing:-.065em;font-weight:900;margin-left:-.05em;user-select:none}
+/* El título va entre dos planos de lluvia: unos pibbles pasan por detrás y otros por delante. */
+#delante{z-index:1}
+#inicio canvas{mask:linear-gradient(#000 84%,transparent)}
+#losa{z-index:2;width:min(100%,940px);display:flex;align-items:center;gap:32px;padding:26px 28px 26px 34px}
+#losa div{flex:1}
+#losa div p:first-child{font-size:clamp(20px,2.300vw,27px);font-weight:600;line-height:1.25;letter-spacing:-.015em;color:var(--tit)}
+#losa .mu{font-size:15px;margin-top:6px}
+
+main>section,main>figure,.lema{width:min(100% - 48px,1160px);margin-inline:auto}
+main>section{margin-top:clamp(96px,13vw,168px)}
+.foto{border-radius:16px;box-shadow:0 0 0 1px var(--ln),0 24px 70px rgb(0 20 60/.26)}
+#ventana{margin-top:clamp(40px,6vw,80px)}
+.lema{margin-top:clamp(56px,7vw,96px);max-width:900px;font-size:clamp(23px,2.900vw,36px);line-height:1.3;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+
+#descargas{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,88px);align-items:center}
+#descargas p,.par p{margin-top:16px}
+#bajada{padding:26px 28px;border-radius:26px;background:rgb(var(--tin)/.8)}
+#bajada b{font-weight:600;font-size:18px}
+#bajada p{margin:2px 0 0;font-size:15px;font-variant-numeric:tabular-nums}
+#piezas{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:18px 0 14px}
+#piezas i{height:22px;border-radius:5px;background:var(--campo);overflow:hidden}
+#piezas i::after{content:"";display:block;height:100%;background:linear-gradient(90deg,#1b5cf0,#12a5ff);transform-origin:0 0;transform:scaleX(var(--v,0))}
+#sigue{color:var(--ac);font-weight:600;padding:6px 0}
+#descargas figcaption{margin:14px 0 0 28px;font-size:15px}
+
+.par{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,4vw,56px)}
+.par>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+.par h2{font-size:clamp(28px,3.300vw,42px)}
+.par p{max-width:46ch}
+/* La captura va a su tamaño real y recortada en lo que importa, para que se pueda leer. */
+#cruz{object-position:53% 26%}
+.par img{width:100%;height:540px;object-fit:none;margin-top:28px}
+
+#cristal{width:100%;min-height:640px;display:grid;place-items:center;padding:48px 24px}
+#cristal::before{mask:linear-gradient(transparent,#000 22% 78%,transparent)}
+#cristal canvas{mask:linear-gradient(transparent,#000 14% 86%,transparent)}
+#cristal .gl{width:min(100%,560px);padding:38px 40px 36px;border-radius:34px}
+#cristal p{margin:12px 0 26px}
+#cristal label{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-top:16px;margin-top:16px;border-top:1px solid var(--ln);font-weight:600}
+#cristal output{font-weight:400;font-variant-numeric:tabular-nums}
+#cristal input{grid-column:1/3;width:100%;height:28px;accent-color:var(--ac);cursor:pointer}
+
+#mas{display:grid;grid-template-columns:7fr 5fr;gap:48px clamp(40px,8vw,120px);align-items:start}
+#mas dt{font-weight:600;color:var(--tit);font-size:19px;margin-top:26px}
+#mas dd{margin:4px 0 0;max-width:56ch}
+#mas h2{margin-bottom:8px}
+#mas table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+#mas tr+tr{border-top:1px solid var(--ln)}
+#mas th,#mas td{padding:9px 0;text-align:left;font-weight:400}
+#mas td{text-align:right}
+
+#instalar{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,6vw,80px);align-items:center}
+#instalar ol{padding-left:1.3em;margin:20px 0 28px}
+#instalar li+li{margin-top:10px}
+#instalar li::marker{color:var(--ac);font-weight:600}
+#instalar .mu{font-size:15px;margin-top:20px}
+
+footer{width:min(100% - 48px,1160px);margin:clamp(96px,13vw,168px) auto 0;padding:28px 0 56px;border-top:1px solid var(--ln);font-size:15px;color:var(--mu);display:flex;gap:16px 48px;justify-content:space-between}
+footer p{max-width:72ch}
+footer p+p{white-space:nowrap}
+
+@media (max-width:860px){
+  #descargas,.par,#mas,#instalar{grid-template-columns:minmax(0,1fr)}
+  #instalar picture{order:-1}
+  .par>div+div{margin-top:64px}
+  .par img{height:440px}
+  #cruz{object-position:40% 26%}
+  #losa{flex-direction:column;align-items:stretch;text-align:center;gap:18px;padding:24px}
+  #losa .prin{justify-content:center}
+  #cristal .gl{padding:30px 26px}
+  footer{flex-direction:column}
+}
+@media (max-width:480px){#barra a{padding:8px 10px}#barra a:first-child{padding-left:2px}#barra a:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<nav id="barra" class="gl" aria-label="Principal">
+  <a href="#inicio"><img src="fotos/pebble.svg" width="28" height="28" alt="">Pebble</a>
+  <a href="#descargas">Qué hace</a>
+  <a href="#instalar">Instalar</a>
+  <a href="https://github.com/MacacooMC/pebble">GitHub</a>
+  <button id="pausa" type="button"></button>
+</nav>
+
+<header id="inicio" class="cielo">
+  <canvas id="detras" aria-hidden="true"></canvas>
+  <h1>Pebble</h1>
+  <canvas id="delante" aria-hidden="true"></canvas>
+  <div id="losa" class="gl">
+    <div>
+      <p>Un navegador pequeño y pulido para Windows.</p>
+      <p class="mu">Gratis, para Windows 10 y 11 de 64 bits. El instalador pesa 2 MB.</p>
+    </div>
+    <a class="prin" href="https://github.com/MacacooMC/pebble/releases/latest/download/pebble-setup.exe">Descargar Pebble</a>
+  </div>
+</header>
+
+<main>
+  <figure id="ventana">
+    <picture>
+      <source srcset="fotos/claro.webp" media="(prefers-color-scheme:light)">
+      <img class="foto" src="fotos/portada.webp" width="1360" height="860" alt="La ventana de Pebble. La barra, las pestañas y los tableros son de cristal y dejan pasar los colores de la página.">
+    </picture>
+  </figure>
+  <p class="lema">El programa pesa 3 MB porque no lleva otro navegador dentro. Las páginas las dibuja WebView2, el motor de Edge que Windows 11 ya trae, y Windows 10 casi siempre.</p>
+
+  <section id="descargas">
+    <div>
+      <h2>Cada descarga, en 32 piezas</h2>
+      <p>Pebble parte el archivo y baja hasta 32 trozos a la vez, si el servidor lo permite. Puedes pausar, cerrar el navegador o quedarte sin internet: sigue donde estaba.</p>
+      <p>También encuentra los vídeos de la página que se pueden descargar.</p>
+    </div>
+    <figure>
+      <div id="bajada" class="gl">
+        <b>fotos-de-pibbles.zip</b>
+        <p class="mu" id="lleva">96 MB</p>
+        <div id="piezas" role="progressbar" aria-label="Descarga de ejemplo" aria-valuenow="0"></div>
+        <button id="sigue" type="button">Descargar</button>
+      </div>
+      <figcaption class="mu">Es una descarga de ejemplo. Prueba a pausarla.</figcaption>
+    </figure>
+  </section>
+
+  <section class="par">
+    <div>
+      <h2>Un tablero para cada cosa</h2>
+      <p>Estudio, Música, Juegos: cada tablero guarda sus pestañas y sus grupos. Se ordenan arrastrando, y al volver a abrir Pebble todo sigue ahí.</p>
+      <img class="foto" src="fotos/lateral.webp" width="1360" height="860" loading="lazy" style="object-position:0 0" alt="Barra lateral de Pebble con los tableros General, Estudio, Música y Juegos, y las pestañas de cada uno.">
+    </div>
+    <div>
+      <h2>Ctrl + K y escribe</h2>
+      <p>Busca a la vez en tus pestañas, el historial, los marcadores y las acciones del navegador. Eliges con las flechas y pulsas Intro.</p>
+      <img class="foto" src="fotos/paleta.webp" width="1360" height="860" loading="lazy" id="cruz" alt="El buscador de Pebble abierto sobre la foto de una aurora, con pestañas abiertas e historial.">
+    </div>
+  </section>
+
+  <section id="cristal" class="cielo">
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <div class="gl">
+      <h2>El cristal, a tu gusto</h2>
+      <p>Estos dos mandos también están en los Ajustes de Pebble. Muévelos y mira cómo cambia el cristal de esta página.</p>
+      <label>Opacidad <output id="vop">0 %</output><input id="op" type="range" min="0" max="100" value="0"></label>
+      <label>Desenfoque <output id="vbl">9 px</output><input id="bl" type="range" min="0" max="24" value="9"></label>
+    </div>
+  </section>
+
+  <section id="mas">
+    <div>
+      <h2>También hace esto</h2>
+      <dl>
+        <dt>Duerme las pestañas que no miras</dt>
+        <dd class="mu">Sueltan su memoria y vuelven cuando las abres. Eliges cuándo: tras 1, 5, 15 o 60 minutos, o nunca.</dd>
+        <dt>Bloquea anuncios y rastreadores</dt>
+        <dd class="mu">Viene incluido, usa la lista EasyList y se actualiza solo. Si una web lo necesita, puedes permitirla.</dd>
+        <dt>Trae tus cosas de otro navegador</dt>
+        <dd class="mu">Marcadores, historial y pestañas abiertas de Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Arc y Firefox.</dd>
+        <dt>Guarda tus datos en tu equipo</dt>
+        <dd class="mu">El historial, los marcadores y las pestañas se quedan en una carpeta junto al programa. Las contraseñas que importas se cifran con tu cuenta de Windows.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Atajos</h2>
+      <table>
+        <tr><th scope="row">Buscar en todo</th><td><kbd>Ctrl</kbd> <kbd>K</kbd></td></tr>
+        <tr><th scope="row">Pestaña nueva</th><td><kbd>Ctrl</kbd> <kbd>T</kbd></td></tr>
+        <tr><th scope="row">Cerrar la pestaña</th><td><kbd>Ctrl</kbd> <kbd>W</kbd></td></tr>
+        <tr><th scope="row">Pestaña siguiente</th><td><kbd>Ctrl</kbd> <kbd>Tab</kbd></td></tr>
+        <tr><th scope="row">Mover la pestaña</th><td><kbd>Alt</kbd> <kbd>Flechas</kbd></td></tr>
+        <tr><th scope="row">Ir a la dirección</th><td><kbd>Ctrl</kbd> <kbd>L</kbd></td></tr>
+        <tr><th scope="row">Guardar en marcadores</th><td><kbd>Ctrl</kbd> <kbd>D</kbd></td></tr>
+        <tr><th scope="row">Barra lateral</th><td><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>L</kbd></td></tr>
+        <tr><th scope="row">Descargas</th><td><kbd>Ctrl</kbd> <kbd>J</kbd></td></tr>
+        <tr><th scope="row">Ajustes</th><td><kbd>Ctrl</kbd> <kbd>,</kbd></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <picture>
+      <source srcset="fotos/instalador-claro.webp" media="(prefers-color-scheme:light)">
+      <img class="foto" src="fotos/instalador-oscuro.webp" width="1200" height="827" loading="lazy" alt="El instalador de Pebble, que dice «Hola, soy Pebble», con cachorros de bulldog francés cayendo por el fondo.">
+    </picture>
+    <div>
+      <h2>Instalarlo</h2>
+      <ol>
+        <li>Descarga <code>pebble-setup.exe</code> y ábrelo. Windows puede avisarte, porque Pebble no tiene firma digital.</li>
+        <li>Elige en qué disco lo quieres. El instalador baja la última versión.</li>
+        <li>Disfruta de la lluvia de pibbles, los cachorros de bulldog francés del meme.</li>
+      </ol>
+      <a class="prin" href="https://github.com/MacacooMC/pebble/releases/latest/download/pebble-setup.exe">Descargar Pebble</a>
+      <p class="mu">Para actualizarlo, abre otra vez el instalador. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>El bloqueo usa <a href="https://easylist.to">EasyList</a>, con licencia GPLv3 o CC BY-SA 3.0. Las capturas muestran artículos de <a href="https://es.wikipedia.org">Wikipedia</a>, con licencia CC BY-SA 4.0. La foto de la aurora es de Joshua Strang, de la Fuerza Aérea de Estados Unidos, y es de dominio público. Las fotos de los pibbles son de sus autores.</p>
+  <p><a href="https://github.com/MacacooMC/pebble/releases">Todas las versiones</a></p>
+</footer>
+
+<svg id="lentes" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<script>
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)'),al=(a,b)=>a+Math.random()*(b-a),num=(n,d=0)=>n.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+let parada=quieto.matches;const lluvias=[];
+// Avisa cuando algo entra o sale de la pantalla: fuera de la vista no se mueve nada.
+const mira=(e,f)=>new IntersectionObserver(l=>f(l.at(-1).isIntersecting)).observe(e);
+
+// ---- La lluvia: fotos de pibbles reales en tres planos. Lo lejano va pequeño, lento y desenfocado.
+const PLANOS=[{n:15,t:[40,66],b:3,v:[24,42],o:.62},{n:11,t:[84,124],b:1,v:[56,86],o:.9},{n:6,t:[150,214],b:0,v:[104,158],o:1}];
+const fotos=Array.from({length:33},(_,i)=>{const m=new Image;m.onload=()=>lluvias.forEach(l=>l());m.src=`pibbles/${String(i).padStart(2,'0')}.webp`;return m});
+let bolsa=[];const saca=()=>{if(!bolsa.length)bolsa=[...fotos.keys()].sort(()=>Math.random()-.5);return bolsa.pop()};
+function lluvia(...lienzos){ // un lienzo por plano; se pueden repetir
+  const unicos=[...new Set(lienzos)],cx=lienzos.map(c=>c.getContext('2d')),sellos=new Map;let W,H,D,E,gotas=[],antes=0,pedido=0,vista=false;
+  // La sombra y el desenfoque se pintan una vez por foto y plano; caer es solo copiar.
+  function sello(i,p){
+    const k=i+'/'+p,im=fotos[i],P=PLANOS[p];if(sellos.has(k)||!im.naturalWidth)return sellos.get(k);
+    const e=P.t[1]*E/Math.max(im.naturalWidth,im.naturalHeight)*D,m=(P.b*3+20)*D,c=document.createElement('canvas');c.width=im.naturalWidth*e+2*m;c.height=im.naturalHeight*e+2*m;
+    const g=c.getContext('2d');g.imageSmoothingQuality='high';g.filter=`${P.b?`blur(${P.b*D}px) `:''}drop-shadow(0 ${(3+3*p)*D}px ${(4+3*p)*D}px rgb(0 25 70/.3))`;g.drawImage(im,m,m,im.naturalWidth*e,im.naturalHeight*e);sellos.set(k,c);return c}
+  const nace=(g,ya)=>{const P=PLANOS[g.p];return Object.assign(g,{i:saca(),e:al(P.t[0],P.t[1])/P.t[1],x:ya?(g.u+al(-.03,.03))*W:al(-.02,1.02)*W,y:ya?al(-.05,1)*H:-al(130,360),v:al(...P.v),w:al(-24,24),r:al(-38,38),a:al(6,22),f:al(0,7),s:al(.35,.9),z:Math.random()<.5?-1:1})};
+  function pinta(t){
+    pedido=0;const h=antes&&!parada?Math.min(.05,(t-antes)/1000):0;antes=t;unicos.forEach(c=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height)});
+    for(const g of gotas){
+      g.y+=g.v*h;g.r+=g.w*h;g.f+=g.s*h;if(g.y>H+150)nace(g);const c=sello(g.i,g.p);if(!c)continue;
+      const a=g.r*Math.PI/180,co=Math.cos(a)*g.e,se=Math.sin(a)*g.e,q=cx[g.p];q.globalAlpha=PLANOS[g.p].o;q.setTransform(co*g.z,se*g.z,-se,co,(g.x+Math.sin(g.f)*g.a)*D,g.y*D);q.drawImage(c,-c.width/2,-c.height/2)}
+    if(vista&&!parada)pide();else antes=0}
+  const pide=()=>{pedido||=requestAnimationFrame(pinta)};
+  new ResizeObserver(()=>{const c=unicos[0],w=c.clientWidth,h=c.clientHeight;
+    if(w!==W||devicePixelRatio!==D){W=w;H=h;D=Math.min(2,devicePixelRatio);E=Math.min(1,.5+W/2200);sellos.clear();const k=Math.max(1,W*H/1e6/E**1.5);gotas=PLANOS.flatMap((P,p)=>{const n=Math.round(P.n*k);return Array.from({length:n},(_,j)=>nace({p,u:(j+.5)/n},true))})}
+    H=h;unicos.forEach(c=>{c.width=W*D;c.height=H*D});pide()}).observe(unicos[0]);
+  mira(unicos[0],v=>{vista=v;if(v)pide()});lluvias.push(pide);
+}
+lluvia($('detras'),$('detras'),$('delante'));lluvia($('fondo'),$('fondo'),$('fondo'));
+const boton=()=>{const t=parada?'Poner en marcha la lluvia':'Pausar la lluvia';$('pausa').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${parada?'M8 5v14l11-7z':'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z'}"/></svg>`;$('pausa').title=t;$('pausa').setAttribute('aria-label',t)};
+const para=v=>{parada=v;boton();lluvias.forEach(l=>l())};$('pausa').onclick=()=>para(!parada);quieto.onchange=()=>para(quieto.matches);boton();
+
+// ---- La descarga de ejemplo: cada pieza va a su ritmo.
+const PZ=Array.from({length:32},()=>document.createElement('i')),MB=96;let pz,baja=false,delta=0,ritmo=0,ver=0;$('piezas').append(...PZ);
+const texto=()=>{const v=pz.reduce((s,p)=>s+p.v,0)/32,q=pz.filter(p=>p.v<1).length;$('piezas').setAttribute('aria-valuenow',Math.round(v*100));
+  $('lleva').textContent=!q?`${MB} MB, completada`:`${num(v*MB,1)} MB de ${MB} MB · ${baja?`${num(ritmo,1)} MB/s · ${q} ${q>1?'conexiones':'conexión'}`:v?'en pausa':'lista para bajar'}`;$('sigue').textContent=!q?'Bajar otra vez':baja?'Pausar':v?'Seguir':'Descargar'};
+const otra=()=>{pz=PZ.map(()=>({v:0,k:al(.07,.13)}));PZ.forEach(e=>e.style.removeProperty('--v'))};
+function avanza(t){
+  if(!baja)return delta=0;const h=delta?Math.min(.1,(t-delta)/1000):0;delta=t;let s=0;
+  pz.forEach((p,i)=>{if(p.v>=1)return;const d=p.k*al(.3,1.7);s+=d;p.v=Math.min(1,p.v+d*h);PZ[i].style.setProperty('--v',p.v)});ritmo+=(s*MB/32-ritmo)*.05;
+  if(pz.every(p=>p.v>=1))baja=false;if(t-ver>180||!baja){ver=t;texto()}requestAnimationFrame(avanza)}
+const arranca=()=>{if(pz.every(p=>p.v>=1))otra();baja=true;ritmo=ritmo||9.500;requestAnimationFrame(avanza);texto()};
+$('sigue').onclick=()=>{if(baja){baja=false;texto()}else arranca()};otra();texto();
+let solo=!quieto.matches;mira($('piezas'),v=>{if(v&&solo){solo=false;arranca()}});
+
+// ---- Los mandos cambian las mismas dos variables que usa todo el cristal.
+const raiz=document.documentElement.style;
+$('op').oninput=()=>{raiz.setProperty('--op',$('op').value/100);$('vop').textContent=$('op').value+' %'};
+$('bl').oninput=()=>{raiz.setProperty('--bl',$('bl').value+'px');$('vbl').textContent=$('bl').value+' px'};
+$('op').oninput();$('bl').oninput();
+
+// ---- La refracción del borde. Solo la entiende Chromium; en los demás queda el cristal esmerilado del CSS.
+let nl=0;
+function lente(e){
+  const w=e.offsetWidth,h=e.offsetHeight;if(!w||!h||e.lw===w&&e.lh===h)return;e.lw=w;e.lh=h;
+  const r=Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius),w/2,h/2),B=Math.min(17,h/2),c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d'),I=g.createImageData(w,h),D=I.data;
+  for(let y=0,k=0;y<h;y++)for(let x=0;x<w;x++,k+=4){
+    const p=x+.5-w/2,q=y+.5-h/2,a=Math.abs(p)-w/2+r,b=Math.abs(q)-h/2+r;let nx=0,ny=0,d;
+    if(a>0&&b>0){const l=Math.hypot(a,b);d=r-l;nx=a/l;ny=b/l}else if(a>b){d=r-a;nx=1}else{d=r-b;ny=1}
+    const m=d<B?(1-Math.max(d,0)/B)**2*127:0;D[k]=128-Math.sign(p)*nx*m;D[k+1]=128-Math.sign(q)*ny*m;D[k+2]=128;D[k+3]=255}
+  g.putImageData(I,0,0);
+  const s=(t,o)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in o)n.setAttribute(k,o[k]);return n},id='l'+ ++nl,f=s('filter',{id,x:0,y:0,width:w,height:h,filterUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
+  f.append(s('feImage',{href:c.toDataURL(),x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'m'}),s('feDisplacementMap',{in:'SourceGraphic',in2:'m',scale:34,xChannelSelector:'R',yChannelSelector:'G'}));
+  $('lentes').append(f);e.lf?.remove();e.lf=f;e.style.backdropFilter=`blur(var(--bl)) url(#${id}) saturate(1.7)`}
+if(navigator.userAgentData){const o=new ResizeObserver(l=>l.forEach(x=>lente(x.target)));document.querySelectorAll('.gl').forEach(e=>o.observe(e))}
+</script>
+</body>
+</html>
