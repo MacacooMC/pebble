@@ -90,6 +90,10 @@ Pebble no copia cookies ni sesiones de ningún otro navegador, así que en las d
 
 Desde Ajustes, General, puedes hacer que los enlaces de Discord y de las demás apps se abran en Pebble. Windows te pide que lo confirmes en su Configuración.
 
+### Se actualiza solo
+
+Pebble mira cada 6 horas si hay una versión nueva, la descarga, comprueba que sea la publicada y la deja lista. No cierra nada por su cuenta: reinicias cuando quieras o entra la próxima vez que lo abras. Puedes apagarlo en Ajustes, General.
+
 ## Instalarlo
 
 1. Descarga [`pebble-setup.exe`](https://github.com/MacacooMC/pebble/releases/latest/download/pebble-setup.exe), que pesa unos 2 MB.
@@ -103,9 +107,9 @@ Desde Ajustes, General, puedes hacer que los enlaces de Discord y de las demás 
 >
 > En la versión 1.2.0, 1 de 67 antivirus marcó el instalador en [VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b): CrowdStrike Falcon, con un 60 % de confianza y sin señalar ningún virus concreto. Lo más probable es que fuera una falsa alarma, habitual en programas nuevos y sin firma.
 >
-> Para comprobar que tu descarga de la 1.4.1 es la original, su SHA-256 debe ser `08b647ffab4049512fe9d52bdb5c94e2c6b8c03a1bc65a20e30ed22648e4b534`.
+> Para comprobar que tu descarga de la 1.5.0 es la original, su SHA-256 debe ser `cc793c9a45565cbfcc0ef068e4a56a8f5483011e246acb2b433708c8814f65de`.
 
-Para actualizarlo, abre otra vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
+Desde la 1.5.0 se actualiza solo. Si tienes una versión anterior, abre una última vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
 
 ## Atajos
 
