@@ -28,7 +28,7 @@ Se llama así por los *pibbles*, los cachorros de bulldog francés del meme.
 
 Parte cada archivo y baja hasta 32 trozos a la vez, si el servidor lo permite. Se pueden pausar, y siguen donde estaban aunque se corte internet o cierres el navegador. También detecta los vídeos de la página que se pueden descargar.
 
-<img src="fotos/descargas.webp" width="520" alt="Panel de descargas con un archivo que baja por 32 conexiones a la vez">
+<img src="fotos/descargas.webp" width="360" alt="Panel de descargas con un archivo que baja por 32 conexiones a la vez">
 
 ### Pestañas, grupos y tableros
 
