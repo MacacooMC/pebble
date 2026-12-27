@@ -78,6 +78,10 @@ Desde Ajustes, General, puedes hacer que los enlaces de Discord y de las demás 
 
 > [!NOTE]
 > Pebble no tiene firma digital, así que Windows puede avisar al abrir el instalador.
+>
+> En el [análisis de VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b) del instalador de la 1.2.0, 1 de 67 antivirus lo marca: CrowdStrike Falcon, con un 60 % de confianza. Lo más probable es que sea una falsa alarma. No señala ningún virus concreto: es el cálculo de una inteligencia artificial, y un programa nuevo y sin firma suele despertar sospechas. Los demás no lo marcan.
+>
+> Para comprobar que tu descarga es la original, su SHA-256 debe ser `ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b`.
 
 Para actualizarlo, abre otra vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
 
