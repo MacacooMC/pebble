@@ -60,9 +60,9 @@ Tema claro, oscuro o el del sistema. Puedes cambiar la opacidad y el desenfoque 
 
 ### Trae tus cosas
 
-Importa marcadores, historial y pestañas abiertas de Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Arc y Firefox. Si tenías varias ventanas, cada una llega como un grupo.
+Un botón, «Traer todo», y llegan los marcadores, el historial, las pestañas y los grupos de Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Arc o Firefox. Las carpetas de marcadores llegan como grupos en la barra lateral, con su mismo nombre.
 
-Las contraseñas se traen en tres pasos: Pebble te abre el otro navegador con la dirección ya copiada, tú exportas el archivo y lo eliges. Después puedes borrarlo desde ahí mismo. Las sesiones abiertas solo se pueden traer de Firefox. Los demás las cifran para que no salgan de ellos, así que tendrás que volver a entrar en cada web.
+Para las contraseñas, Pebble abre el otro navegador, tú tocas «Exportar contraseñas» y guardas el archivo. Pebble lo encuentra solo, lo guarda cifrado y te deja borrarlo ahí mismo. Las sesiones abiertas solo se pueden traer de Firefox. Los demás las cifran para que no salgan de ellos, así que tendrás que volver a entrar en cada web.
 
 ### Tu navegador principal
 
@@ -79,9 +79,9 @@ Desde Ajustes, General, puedes hacer que los enlaces de Discord y de las demás 
 > [!NOTE]
 > Pebble no tiene firma digital, así que Windows puede avisar al abrir el instalador.
 >
-> En el [análisis de VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b) del instalador de la 1.2.0, 1 de 67 antivirus lo marca: CrowdStrike Falcon, con un 60 % de confianza. Lo más probable es que sea una falsa alarma. No señala ningún virus concreto: es el cálculo de una inteligencia artificial, y un programa nuevo y sin firma suele despertar sospechas. Los demás no lo marcan.
+> En la versión 1.2.0, 1 de 67 antivirus marcó el instalador en [VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b): CrowdStrike Falcon, con un 60 % de confianza y sin señalar ningún virus concreto. Lo más probable es que fuera una falsa alarma, habitual en programas nuevos y sin firma.
 >
-> Para comprobar que tu descarga es la original, su SHA-256 debe ser `ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b`.
+> Para comprobar que tu descarga de la 1.3.0 es la original, su SHA-256 debe ser `8ff7711fcf2ad6ba2b64489256eadf7cab98b7d14ccef612739539f115bff6a1`.
 
 Para actualizarlo, abre otra vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
 
