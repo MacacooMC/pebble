@@ -147,7 +147,7 @@ Pebble mira cada 6 horas si hay una versión nueva, la descarga, comprueba que s
 >
 > En la versión 1.2.0, 1 de 67 antivirus marcó el instalador en [VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b): CrowdStrike Falcon, con un 60 % de confianza y sin señalar ningún virus concreto. Lo más probable es que fuera una falsa alarma, habitual en programas nuevos y sin firma.
 >
-> Para comprobar que tu descarga de la 1.7.0 es la original, su SHA-256 debe ser `6f589bd9b5d70c9da0c643bd1fe03161c0f137a52ec4f1ad4793e07fc9ca6e89`.
+> Para comprobar que tu descarga de la 1.7.1 es la original, su SHA-256 debe ser `bf11e3ce64e20bf683151b66b1028508e137229086b0e2b06691ea2cf09eddb2`.
 
 Desde la 1.5.0 se actualiza solo. Si tienes una versión anterior, abre una última vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
 
