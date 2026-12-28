@@ -40,12 +40,27 @@ Se llama así por los *pibbles*, los cachorros de bulldog francés del meme.
 
 ### Descargas en 32 piezas
 
-Parte cada archivo y baja hasta 32 trozos a la vez. Empieza con pocos, suma mientras vaya más rápido y afloja si el servidor se queja. Las descargas se pueden pausar, y siguen donde estaban aunque se corte internet o cierres el navegador. También detecta los vídeos de la página que se pueden descargar.
+Parte cada archivo y baja hasta 32 trozos a la vez. Empieza con pocos, suma mientras vaya más rápido y afloja si el servidor se queja. Las descargas se pueden pausar, y siguen donde estaban aunque se corte internet o cierres el navegador.
+
+Antes de cada descarga eliges dónde se guarda y con qué nombre. Si prefieres que vayan siempre a la misma carpeta, apágalo en Ajustes, General.
 
 <img src="fotos/descargas.webp" width="360" alt="Panel de descargas con un archivo que baja por 32 conexiones a la vez">
 
-### Arrastra y convierte
+### Vídeos y música
 
+Abre un vídeo de YouTube, TikTok u otras webs, y el panel de descargas te lo ofrece. Eliges máxima calidad, 1080p, 720p o solo el sonido, en MP3 o M4A.
+
+La primera vez, Pebble te pide permiso para traer de GitHub los tres programas que lo hacen posible: [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org) y [QuickJS](https://github.com/quickjs-ng/quickjs). Son unos 120 MB, una sola vez, y comprueba que sean los publicados. Después solo renueva yt-dlp cuando sale una versión.
+
+No baja vídeos con protección anticopia, los que piden una cuenta ni los directos. En máxima calidad, alguno puede necesitar un reproductor como VLC. Baja solo lo que tengas permiso para guardar.
+
+<img src="fotos/videos.webp" width="378" alt="Panel de descargas con un vídeo de YouTube y sus botones: máxima calidad, 1080p, 720p, solo MP3 y solo M4A. Debajo, un vídeo de 43,6 MB y su copia para Discord, de 19,1 MB">
+
+### Para Discord
+
+Discord gratis admite archivos de hasta 20 MB. Si una foto, un vídeo o un sonido se pasa, pulsa «Convertir» y luego «Para Discord»: Pebble hace una copia que cabe y deja el original como estaba. Los vídeos WebM necesitan antes los programas del apartado anterior.
+
+### Arrastra y convierte
 El panel de descargas enseña cada archivo con su foto, también lo último de tu carpeta. Un clic lo abre. Si lo coges, lo sueltas en la página, en Discord o en el escritorio.
 
 Con «Convertir» lo pasas a otro formato sin salir de Pebble y sin subirlo a ninguna web. El original no se toca.
@@ -132,7 +147,7 @@ Pebble mira cada 6 horas si hay una versión nueva, la descarga, comprueba que s
 >
 > En la versión 1.2.0, 1 de 67 antivirus marcó el instalador en [VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b): CrowdStrike Falcon, con un 60 % de confianza y sin señalar ningún virus concreto. Lo más probable es que fuera una falsa alarma, habitual en programas nuevos y sin firma.
 >
-> Para comprobar que tu descarga de la 1.6.0 es la original, su SHA-256 debe ser `d03a8e133bfb9648f5ad30fb26ec5a7519e382f82c46e4ab3879b723dc717729`.
+> Para comprobar que tu descarga de la 1.7.0 es la original, su SHA-256 debe ser `6f589bd9b5d70c9da0c643bd1fe03161c0f137a52ec4f1ad4793e07fc9ca6e89`.
 
 Desde la 1.5.0 se actualiza solo. Si tienes una versión anterior, abre una última vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
 
@@ -158,5 +173,7 @@ El historial, los marcadores y las pestañas se guardan en tu equipo, en la carp
 ## Créditos
 
 - El bloqueo usa [EasyList](https://easylist.to), con licencia GPLv3 o CC BY-SA 3.0.
+- Los vídeos los bajan [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [FFmpeg](https://ffmpeg.org) (GPL) y [QuickJS](https://github.com/quickjs-ng/quickjs) (MIT). No van dentro de Pebble: se descargan de sus páginas de GitHub.
+- El vídeo de ejemplo es *Big Buck Bunny*, de la Blender Foundation, con licencia CC BY 3.0.
 - Las capturas muestran artículos de [Wikipedia](https://es.wikipedia.org), con licencia CC BY-SA 4.0. La foto de la aurora es de Joshua Strang, de la Fuerza Aérea de Estados Unidos, y es de dominio público.
 - Las fotos de los pibbles son de sus autores.
