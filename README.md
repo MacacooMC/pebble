@@ -44,6 +44,31 @@ Parte cada archivo y baja hasta 32 trozos a la vez. Empieza con pocos, suma mien
 
 <img src="fotos/descargas.webp" width="360" alt="Panel de descargas con un archivo que baja por 32 conexiones a la vez">
 
+### Arrastra y convierte
+
+El panel de descargas enseña cada archivo con su foto, también lo último de tu carpeta. Un clic lo abre. Si lo coges, lo sueltas en la página, en Discord o en el escritorio.
+
+Con «Convertir» lo pasas a otro formato sin salir de Pebble y sin subirlo a ninguna web. El original no se toca.
+
+| De | A |
+| --- | --- |
+| SVG, PNG, JPG, WebP, GIF, BMP, ICO, AVIF, TIFF | PNG, JPG, WebP, ICO, GIF, BMP, TIFF, PDF |
+| MP3, M4A, WAV, FLAC, WMA | MP3, M4A, WAV, FLAC, WMA |
+| MP4, MOV, AVI, WMV | MP4, WMV, o solo el sonido |
+| PDF | PNG o JPG, una imagen por página |
+| TXT, MD, HTML | PDF |
+| CSV y JSON | El uno al otro, o PDF |
+
+El audio y el vídeo usan los códecs de Windows. Si falta alguno, Pebble te lo dice.
+
+<img src="fotos/convertir.webp" width="378" alt="Panel de descargas: la foto de cada archivo, su nombre, el botón de su carpeta y el de convertir, con los formatos a los que se puede pasar un SVG">
+
+### Extensiones de Chrome
+
+Entra en la [Chrome Web Store](https://chromewebstore.google.com/category/extensions), pulsa «Añadir a Pebble» y acepta los permisos. Se actualizan solas, y se apagan o se quitan en Ajustes, Extensiones.
+
+Funcionan las de Manifest V3, que son las que admite Chrome hoy. Las que dependen de piezas propias de Chrome, como su panel lateral, pueden fallar.
+
 ### Pestañas, grupos y espacios
 
 Los grupos juntan pestañas con un nombre y un color. Los espacios separan temas enteros, como Estudio, Música o Juegos, cada uno con su icono. Todo se ordena arrastrando y sigue ahí cuando vuelves a abrir Pebble.
@@ -107,7 +132,7 @@ Pebble mira cada 6 horas si hay una versión nueva, la descarga, comprueba que s
 >
 > En la versión 1.2.0, 1 de 67 antivirus marcó el instalador en [VirusTotal](https://www.virustotal.com/gui/file/ebc07dce8cee517fd22e1869c9feae6b5aa26a038efc554880c5687733234e8b): CrowdStrike Falcon, con un 60 % de confianza y sin señalar ningún virus concreto. Lo más probable es que fuera una falsa alarma, habitual en programas nuevos y sin firma.
 >
-> Para comprobar que tu descarga de la 1.5.0 es la original, su SHA-256 debe ser `cc793c9a45565cbfcc0ef068e4a56a8f5483011e246acb2b433708c8814f65de`.
+> Para comprobar que tu descarga de la 1.6.0 es la original, su SHA-256 debe ser `d03a8e133bfb9648f5ad30fb26ec5a7519e382f82c46e4ab3879b723dc717729`.
 
 Desde la 1.5.0 se actualiza solo. Si tienes una versión anterior, abre una última vez el instalador y elige la misma carpeta. Para quitarlo, ve a Configuración, Aplicaciones, Pebble.
 
